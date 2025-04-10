@@ -14,14 +14,60 @@
 * Battery pack with 4 AA batteries
 
 ## Assembly Procedures
-&nbsp;&nbsp;&nbsp;&nbsp; 
+&nbsp;&nbsp;&nbsp;&nbsp; The RC car used in this lab is the same car that we have been using. Please refer to lab eight manual if you disassembled the RC car.   
 
 ## Testing Equipment
 * A Computer running Arduino IDE, and Chrome Browser
 * Test object like a box or wall 
 
 ## Testing Procedures
-&nbsp;&nbsp;&nbsp;&nbsp; 
+&nbsp;&nbsp;&nbsp;&nbsp; Once you have assembled your RC car, open Arduino IDE on your computer. Then open the library manager and search for “PID_V2.” Install the newest library. Next, open your code from Lab 8. You need to modify this code to implement PID control. Start by including the PID library that we installed (#include <PID_V2.h>). Then, you must define your measurement, setpoint, output, Kp, Ki, and Kd variables as type double. Before the setup function in your code, create the PID instances (PID myPID (&measurement, &output, &setpoint, Kp, Ki, kD, DIRECT). Within the setup, initialize the PID (myPID.SetTunings(Kp, Ki, Kd); myPID.SetMode(AUTOMATIC)). During the loop function, run the PID after getting the distance from the ultrasonic sensor (myPID.Compute()). Lastly, write the measurement, output, and setpoint values to the serial port. Verify that the code works and solve any errors that you might get. The next part of the lab is to have your robot keep a specific distance from an object. Start by writing a function that tells the robot to move forward or backward based on the distance. You are going to need to use a map function to change the assigned value from 0 and 255 to –255 and 255 (map(variable, minValue, maxValue, newminValue, newmaxValue)). To fine turn the system, you can modify the values of Kp, Ki, and Kd.  
+
+<figure>  
+
+<p align="left">  
+
+<img src="https://github.com/w-faulkner/BAE305-SP25-Lab9/blob/main/L9EE.png"  
+
+alt=" Initial Arduino IDE changes to make PID work">  
+
+<figcaption> <h6> Figure 1. The schematic (top) provided by Arduino to create the Ultrasonic sensor circuit (bottom). </figcaption>  
+
+</figure>  
+
+</p>  
+
+ 
+
+<figure>  
+
+<p align="left">  
+
+<img src="https://github.com/w-faulkner/BAE305-SP25-Lab9/blob/main/L9P1E.png"  
+
+alt=" Code changes for Lab 9 Part 1">  
+
+<figcaption> <h6> Figure 1. The schematic (top) provided by Arduino to create the Ultrasonic sensor circuit (bottom). </figcaption>  
+
+</figure>  
+
+</p>  
+
+ 
+
+<figure>  
+
+<p align="left">  
+
+<img src="https://github.com/w-faulkner/BAE305-SP25-Lab9/blob/main/L9P2E.png"  
+
+alt=" Code changes for Lab 9 Part 2">  
+
+<figcaption> <h6> Figure 1. The schematic (top) provided by Arduino to create the Ultrasonic sensor circuit (bottom). </figcaption>  
+
+</figure>  
+
+</p>  
 
 ## Test Results 
 &nbsp;&nbsp;&nbsp;&nbsp; After creating the first code for this lab, we evaluated the outputs in our serial port. We made sure that as we moved the measurement value changed and the output value also changed. After a few attempts at adjusting values and fixing errors in our codes, we were successful in this part. More about why we wanted to make sure these values changed can be found in the discussion section. After verifying our ultrasonic sensor and PID were both working with our code, we wanted to use the output value to drive our motors forward or backward to maintain a distance from an object. While running this code there we several challenges we had to deal with like the adjustment of Kp, Ki, or Kd to fine-tune our RC. More about these variables and how we fine-tuned our RC can be found in the discussion. 
